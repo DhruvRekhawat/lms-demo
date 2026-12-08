@@ -127,4 +127,14 @@
     <string name="practice_topic">ক্লাসের অনুশীলনের অধ্যায়</string>
     <string name="all_topics">সব অধ্যায় (Practice Pal বেছে নেবে)</string>
     <string name="pin_note">ছাত্রছাত্রীদের ফোন যুক্ত হলেই এটি পেয়ে যাবে।</string>
+
+    <string name="sync_title">ক্লাস ড্যাশবোর্ডে সিঙ্ক</string>
+    <string name="server_address">সার্ভারের ঠিকানা</string>
+    <string name="items_waiting">সিঙ্কের অপেক্ষায়: %1$s</string>
+    <string name="last_synced">শেষ সিঙ্ক: %1$s</string>
+    <string name="never_synced">এখনও সিঙ্ক হয়নি</string>
+    <string name="sync_now">এখনই সিঙ্ক করুন</string>
+    <string name="syncing">সিঙ্ক হচ্ছে…</string>
+    <string name="syncing_part">%2$sটির মধ্যে %1$s নম্বর অংশ পাঠানো হচ্ছে…</string>
+    <string name="sync_failed">সিঙ্ক থেমে গেছে (%1$s)। যেখানে থেমেছিল সেখান থেকে চালাতে "এখনই সিঙ্ক করুন" চাপুন।</string>
 </resources>

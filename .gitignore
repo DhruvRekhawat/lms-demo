@@ -26,3 +26,4 @@ __pycache__/
 
 # Generated demo secrets (card signing key, sync token)
 demo-secrets.properties
+*.tsbuildinfo

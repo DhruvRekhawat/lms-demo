@@ -136,4 +136,15 @@
     <string name="practice_topic">Practice topic for the class</string>
     <string name="all_topics">All topics (Practice Pal chooses)</string>
     <string name="pin_note">Student phones get this when they connect.</string>
+
+    <!-- Teacher: sync -->
+    <string name="sync_title">Class dashboard sync</string>
+    <string name="server_address">Server address</string>
+    <string name="items_waiting">Waiting to sync: %1$s</string>
+    <string name="last_synced">Last synced: %1$s</string>
+    <string name="never_synced">Not synced yet</string>
+    <string name="sync_now">Sync now</string>
+    <string name="syncing">Syncing…</string>
+    <string name="syncing_part">Sending part %1$s of %2$s…</string>
+    <string name="sync_failed">Sync stopped (%1$s). Tap Sync now to continue from where it stopped.</string>
 </resources>

@@ -1,0 +1,162 @@
+{
+  "tolerance": 1e-09,
+  "vectors": [
+    {
+      "name": "mcq right then wrong",
+      "answers": [
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": false,
+          "hintsUsed": 0
+        }
+      ],
+      "expected": [
+        0.665730337079,
+        0.328353253652
+      ]
+    },
+    {
+      "name": "numeric wrong (demo step 5)",
+      "answers": [
+        {
+          "itemType": "numeric",
+          "correct": false,
+          "hintsUsed": 0
+        }
+      ],
+      "expected": [
+        0.184931506849
+      ]
+    },
+    {
+      "name": "numeric wrong, then right after one hint",
+      "answers": [
+        {
+          "itemType": "numeric",
+          "correct": false,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "numeric",
+          "correct": true,
+          "hintsUsed": 1
+        }
+      ],
+      "expected": [
+        0.184931506849,
+        0.396479713604
+      ]
+    },
+    {
+      "name": "mcq right after hints is weaker",
+      "answers": [
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 2
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        }
+      ],
+      "expected": [
+        0.520161290323,
+        0.826619814878
+      ]
+    },
+    {
+      "name": "wrong after a hint uses the normal guess",
+      "answers": [
+        {
+          "itemType": "mcq",
+          "correct": false,
+          "hintsUsed": 3
+        }
+      ],
+      "expected": [
+        0.195945945946
+      ]
+    },
+    {
+      "name": "five mcq right",
+      "answers": [
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        }
+      ],
+      "expected": [
+        0.665730337079,
+        0.895957621889,
+        0.97343856679,
+        0.993605890647,
+        0.998483275551
+      ]
+    },
+    {
+      "name": "mixed",
+      "answers": [
+        {
+          "itemType": "mcq",
+          "correct": false,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "numeric",
+          "correct": true,
+          "hintsUsed": 0
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 1
+        },
+        {
+          "itemType": "numeric",
+          "correct": false,
+          "hintsUsed": 2
+        },
+        {
+          "itemType": "mcq",
+          "correct": true,
+          "hintsUsed": 0
+        }
+      ],
+      "expected": [
+        0.195945945946,
+        1.0,
+        1.0,
+        1.0,
+        1.0
+      ]
+    }
+  ]
+}

@@ -86,6 +86,10 @@ interface PracticeDao {
     @Query("UPDATE outbox SET sentAt = :at WHERE eventId IN (:eventIds) AND sentAt IS NULL")
     fun markSent(eventIds: List<String>, at: Long): Int
 
+    /** Marks a whole sync batch as sent: every pending event up to [maxSeq]. */
+    @Query("UPDATE outbox SET sentAt = :at WHERE seq <= :maxSeq AND sentAt IS NULL")
+    fun markSentUpTo(maxSeq: Long, at: Long): Int
+
     // Teacher: quizzes and results
     @Upsert
     fun putQuiz(quiz: QuizEntity)

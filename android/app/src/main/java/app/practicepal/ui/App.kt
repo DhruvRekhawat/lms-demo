@@ -56,6 +56,8 @@ import app.practicepal.practice.topicProgress
 import app.practicepal.ui.screens.PracticeScreen
 import app.practicepal.ui.screens.PracticeTopicSection
 import app.practicepal.ui.screens.ProgressScreen
+import app.practicepal.ui.screens.SyncSection
+import app.practicepal.BuildConfig
 import kotlinx.coroutines.flow.map
 
 /** The whole app: picks the screen from the session and the back stack. */
@@ -344,6 +346,13 @@ fun PracticePalUi(graph: AppGraph) {
                         hotspotError = hub.hotspotError,
                         locationOff = locationOff == 1L,
                     )
+                    QuizSection(
+                        lang = lang,
+                        quizTitle = active?.definition?.title,
+                        remainingMs = remaining,
+                        results = results.map { ResultRow(it.studentName, it.score, it.total) },
+                        onCreate = { nav.push(Route.CreateQuiz) },
+                    )
                     val pinned by remember { graph.classroom.pinnedTopic }.collectAsState(initial = null)
                     PracticeTopicSection(lang, graph.content.topics, pinned) { topic ->
                         scope.launch {
@@ -353,12 +362,25 @@ fun PracticePalUi(graph: AppGraph) {
                             graph.teacherHub.broadcast()
                         }
                     }
-                    QuizSection(
+                    val waiting by remember { graph.teacherDb.dao().pendingCountFlow() }.collectAsState(initial = 0)
+                    val lastSynced by remember { graph.teacherDb.dao().kvFlow(Kv.LAST_SYNCED_AT) }.collectAsState(initial = null)
+                    val savedUrl by remember { graph.teacherDb.dao().kvFlow(Kv.SERVER_URL) }.collectAsState(initial = null)
+                    var url by remember(savedUrl) { mutableStateOf(savedUrl ?: BuildConfig.DEFAULT_SERVER_URL) }
+                    val progress by graph.sync.progress.collectAsState()
+                    SyncSection(
                         lang = lang,
-                        quizTitle = active?.definition?.title,
-                        remainingMs = remaining,
-                        results = results.map { ResultRow(it.studentName, it.score, it.total) },
-                        onCreate = { nav.push(Route.CreateQuiz) },
+                        serverUrl = url,
+                        onServerUrl = { url = it.trim() },
+                        waiting = waiting,
+                        lastSyncedAt = lastSynced?.toLongOrNull(),
+                        progress = progress,
+                        onSync = {
+                            val target = url
+                            graph.scope.launch {
+                                withContext(Dispatchers.IO) { graph.teacherDb.dao().putKv(KvEntity(Kv.SERVER_URL, target)) }
+                                graph.sync.syncNow(target)
+                            }
+                        },
                     )
                 }
             }

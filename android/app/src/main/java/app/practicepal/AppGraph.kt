@@ -25,6 +25,7 @@ import app.practicepal.security.DeviceKeys
 import app.practicepal.security.TeacherPin
 import app.practicepal.session.LanguageState
 import app.practicepal.session.SessionManager
+import app.practicepal.sync.SyncClient
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
@@ -70,6 +71,9 @@ class AppGraph(val context: Context) {
     val studentHub: StudentHub by lazy {
         StudentHub(context, StudentHubLogic(activeQuiz) { deviceDb }, courier, clock, scope, "Student phone · ${Build.MODEL}")
     }
+
+    /** Sends the teacher phone's outbox to the server. */
+    val sync: SyncClient by lazy { SyncClient({ teacherDb }, java.io.File(context.filesDir, "sync"), clock, BuildConfig.SYNC_TOKEN) }
 
     val teacherPin = TeacherPin(prefs)
     val sessions = SessionManager(context, keys, prefs, clock, scope)

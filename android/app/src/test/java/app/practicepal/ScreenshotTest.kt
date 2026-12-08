@@ -21,6 +21,8 @@ import app.practicepal.ui.screens.ProgressScreen
 import com.github.takahirom.roborazzi.captureRoboImage
 import kotlinx.coroutines.runBlocking
 import org.junit.Test
+import androidx.compose.foundation.layout.padding
+import androidx.compose.ui.unit.dp
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
@@ -68,6 +70,31 @@ class ScreenshotTest {
         practiceShot("p4-hint3", practice.nextHint())
         practiceShot("p5-solution", practice.showSolution())
         practiceShot("p6-next-easier", practice.next())
+    }
+
+    @Test
+    fun teacherSyncAndPin() {
+        Lang.entries.forEach { lang ->
+            shot("teacher-sync", lang) {
+                app.practicepal.ui.Screen("Teacher", lang, {}) {
+                    androidx.compose.foundation.layout.Column(
+                        androidx.compose.ui.Modifier.padding(16.dp),
+                        verticalArrangement = androidx.compose.foundation.layout.Arrangement.spacedBy(12.dp),
+                    ) {
+                        app.practicepal.ui.screens.PracticeTopicSection(lang, content.topics, "linear_equations") {}
+                        app.practicepal.ui.screens.SyncSection(
+                            lang = lang,
+                            serverUrl = "https://lms-demo.example.org/api",
+                            onServerUrl = {},
+                            waiting = 37,
+                            lastSyncedAt = clock.wall - 3_600_000,
+                            progress = app.practicepal.sync.SyncProgress(running = true, chunksDone = 1, chunkCount = 3),
+                            onSync = {},
+                        )
+                    }
+                }
+            }
+        }
     }
 
     @Test
