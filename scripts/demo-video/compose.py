@@ -3,6 +3,11 @@
 
     python3 scripts/demo-video/compose.py --frames <dir> --dash <dir> --piper <piper binary> \
         --voice <voice.onnx> --out demo.mp4
+    python3 scripts/demo-video/compose.py --frames <dir> --dash <dir> --audio-dir <dir> --out demo.mp4
+    python3 scripts/demo-video/compose.py --print-script   # the narration, one JSON entry per scene
+
+With --audio-dir, the narration comes from say01.mp3 (or .wav) ... say13.mp3 in that folder,
+for example recorded with another text-to-speech service, instead of Piper.
 
 --frames holds the PNGs written by DemoFramesTest (s01-teacher.png, s01-a.png, ...).
 --dash holds dashboard screenshots: before.png, after-en.png, after-bn.png.
@@ -127,6 +132,20 @@ def synth(piper, voice, text, out):
         return w.getnframes() / w.getframerate()
 
 
+def duration(path):
+    out = subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(path)],
+                         check=True, capture_output=True, text=True).stdout
+    return float(out.strip())
+
+
+def recorded(audio_dir, n):
+    for ext in ("mp3", "wav", "m4a"):
+        p = Path(audio_dir) / f"say{n:02d}.{ext}"
+        if p.exists():
+            return p
+    raise SystemExit(f"missing narration for scene {n}: say{n:02d}.mp3 in {audio_dir}")
+
+
 def rounded(img, radius):
     mask = Image.new("L", img.size, 0)
     ImageDraw.Draw(mask).rounded_rectangle([0, 0, img.size[0] - 1, img.size[1] - 1], radius, fill=255)
@@ -182,8 +201,6 @@ class Composer:
         d.line([0, 72, W, 72], fill=(220, 224, 230), width=2)
         d.text((40, 36), "Practice Pal", font=font(30, True), fill=ACCENT, anchor="lm")
         d.text((262, 38), "3-minute demo", font=font(24), fill=MUTED, anchor="lm")
-        # The elapsed timer is drawn by ffmpeg in the box at the centre.
-        d.rounded_rectangle([W // 2 - 110, 12, W // 2 + 110, 60], 12, fill=(20, 24, 30))
         d.rounded_rectangle([W - 260, 18, W - 40, 54], 18, fill=BANNER)
         d.text((W - 150, 36), "Sample content", font=font(20, True), fill=(92, 64, 0), anchor="mm")
         d.rectangle([0, H - 112, W, H], fill=(22, 27, 34))
@@ -235,22 +252,36 @@ class Composer:
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--frames", required=True)
-    ap.add_argument("--dash", required=True)
-    ap.add_argument("--piper", required=True)
-    ap.add_argument("--voice", required=True)
+    ap.add_argument("--frames")
+    ap.add_argument("--dash")
+    ap.add_argument("--piper")
+    ap.add_argument("--voice")
+    ap.add_argument("--audio-dir", help="use say01.mp3 ... from this folder instead of Piper")
+    ap.add_argument("--print-script", action="store_true", help="print the narration as JSON and stop")
     ap.add_argument("--work", default="demo-video-work")
     ap.add_argument("--out", default="practice-pal-demo.mp4")
     ap.add_argument("--gap", type=float, default=1.4, help="seconds of quiet after each scene's narration")
     args = ap.parse_args()
+    if args.print_script:
+        print(json.dumps([{"scene": n, "file": f"say{n:02d}.mp3", "text": sc["say"]} for n, sc in enumerate(SCENES, 1)],
+                         indent=2, ensure_ascii=False))
+        return
+    if not (args.frames and args.dash):
+        ap.error("--frames and --dash are required")
+    if not args.audio_dir and not (args.piper and args.voice):
+        ap.error("give --audio-dir, or --piper and --voice")
 
     work = Path(args.work)
     work.mkdir(parents=True, exist_ok=True)
     comp = Composer(args.frames, args.dash)
     concat, audio_parts, timeline, t = [], [], [], 0.0
     for n, scene in enumerate(SCENES, 1):
-        wav = work / f"say{n:02d}.wav"
-        speech = synth(args.piper, args.voice, scene["say"], wav)
+        if args.audio_dir:
+            wav = recorded(args.audio_dir, n)
+            speech = duration(wav)
+        else:
+            wav = work / f"say{n:02d}.wav"
+            speech = synth(args.piper, args.voice, scene["say"], wav)
         length = speech + args.gap + (0.4 if n == 1 else 0)
         audio_parts.append((wav, length))
         total_w = sum(w for w, _ in scene["shots"])
@@ -270,17 +301,15 @@ def main():
     for i, (wav, length) in enumerate(audio_parts):
         p = work / f"pad{i:02d}.wav"
         subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(wav), "-af", f"apad=whole_dur={length:.3f}",
-                        "-ar", "22050", "-ac", "1", str(p)], check=True)
+                        "-ar", "44100", "-ac", "1", str(p)], check=True)
         padded.append(p)
     with open(work / "audio.txt", "w") as f:
         for p in padded:
             f.write(f"file '{p.resolve()}'\n")
-    timer = ("drawtext=fontfile=/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf:fontsize=34:fontcolor=white:"
-             r"x=(w-text_w)/2:y=19:text='%{pts\:gmtime\:0\:%M\\\:%S}'")
     subprocess.run(["ffmpeg", "-y", "-loglevel", "error",
                     "-f", "concat", "-safe", "0", "-i", str(work / "video.txt"),
                     "-f", "concat", "-safe", "0", "-i", str(work / "audio.txt"),
-                    "-vf", f"fps=25,format=yuv420p,{timer}", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
+                    "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
                     "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", args.out], check=True)
     (work / "timeline.json").write_text(json.dumps({"total_seconds": round(t, 2), "scenes": timeline}, indent=2))
     print(json.dumps({"total_seconds": round(t, 2)}))
