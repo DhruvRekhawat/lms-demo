@@ -3,6 +3,11 @@
 A demo of an offline-first practice app for Class IX Mathematics on low-cost Android phones, with a
 classroom hub over Nearby Connections, a sync server and a class dashboard. All content is sample content.
 
+All phases of the brief are built: QR-card sign-in on shared phones with one encrypted database per
+student, a timed quiz that survives a force-close, the Nearby hub with a hotspot fallback, adaptive
+practice with a hint ladder, chunked resumable sync, the class dashboard, a signed release APK (about
+15 MB) and a deploy kit for one EC2 instance behind Caddy ([docs/DEPLOY.md](docs/DEPLOY.md)).
+
 The brief is in [CLAUDE.md](CLAUDE.md); run steps and the demo script are in [docs/DEMO.md](docs/DEMO.md).
 
 ```
@@ -11,7 +16,8 @@ android/engine     pure Kotlin learner model: BKT, item selection, spaced revisi
 server/            Fastify + Postgres sync API
 web/               React + Vite dashboard (Bengali and English)
 content/           items, hints and shared BKT parameters
-scripts/           repo checks
+deploy/            Docker Compose + Caddy for the server and dashboard
+scripts/           name guard, signing key, 50 kbit/s throttle proxy, demo-video pipeline
 ```
 
 ## Learner engine
