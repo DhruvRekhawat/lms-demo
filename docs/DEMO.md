@@ -127,9 +127,9 @@ PIPER=/path/to/piper VOICE=/path/to/en_US-lessac-medium.onnx \
 
 It empties the events tables of `DATABASE_URL` first, so use a development database.
 
-The shipped cut uses an Indian male voice instead of Piper: Kokoro's `hm_omega` voice reading English
-with British-English phonemes, recorded with `scripts/demo-video/kokoro_narration.py` and passed to
-`compose.py --audio-dir`. Both are open-source and run on a CPU.
+The shipped cut uses Kokoro's `am_michael` voice instead of Piper, recorded with
+`scripts/demo-video/kokoro_narration.py` and passed to `compose.py --audio-dir`. Both are
+open-source and run on a CPU.
 
 ## 6. What has and hasn't been checked
 
