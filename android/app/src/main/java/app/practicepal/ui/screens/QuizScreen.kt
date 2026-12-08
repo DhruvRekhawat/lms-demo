@@ -184,7 +184,7 @@ fun ItemAnswerInput(item: Item, lang: Lang, response: String?, enabled: Boolean,
 
 /** After submitting: the score and whether it has reached the teacher. */
 @Composable
-fun QuizDoneScreen(lang: Lang, onLang: (Lang) -> Unit, title: String, score: Int, total: Int, delivered: Boolean, timedOut: Boolean, onHome: () -> Unit) {
+fun QuizDoneScreen(hubStatus: @Composable () -> Unit = {}, lang: Lang, onLang: (Lang) -> Unit, title: String, score: Int, total: Int, delivered: Boolean, timedOut: Boolean, onHome: () -> Unit) {
     Screen(title, lang, onLang) {
         Column(
             Modifier.fillMaxSize().padding(24.dp),
@@ -199,6 +199,7 @@ fun QuizDoneScreen(lang: Lang, onLang: (Lang) -> Unit, title: String, score: Int
                 style = MaterialTheme.typography.bodyLarge,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
+            hubStatus()
             BigButton(stringResource(R.string.back_home), onHome)
         }
     }

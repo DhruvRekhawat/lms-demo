@@ -60,4 +60,23 @@
     <string name="quiz_title_default">শ্রেণির কুইজ %1$s</string>
     <string name="no_quiz_running">কোনো কুইজ চলছে না।</string>
     <string name="submitted_count">জমা দিয়েছে: %1$s</string>
+
+    <string name="classroom">শ্রেণিকক্ষ</string>
+    <string name="hub_off">শ্রেণিকক্ষের সংযোগ বন্ধ</string>
+    <string name="hub_searching">শিক্ষকের ফোন খোঁজা হচ্ছে…</string>
+    <string name="hub_connected_nearby">%1$s-এর সঙ্গে সংযুক্ত (Nearby)</string>
+    <string name="hub_connected_wifi">%1$s-এর সঙ্গে সংযুক্ত (Wi-Fi)</string>
+    <string name="hub_joining_wifi">শিক্ষকের Wi-Fi-তে যুক্ত হচ্ছে…</string>
+    <string name="hub_join_wifi">তার বদলে Wi-Fi দিয়ে যুক্ত হও</string>
+    <string name="scan_hotspot_instruction">শিক্ষকের ফোনের QR কোডটি স্ক্যান করো।</string>
+    <string name="not_a_hotspot_code">এটি শ্রেণিকক্ষের Wi-Fi কোড নয়।</string>
+    <string name="nearby_on">Nearby চালু আছে: ছাত্রছাত্রীদের ফোন যুক্ত হতে পারবে</string>
+    <string name="nearby_starting">Nearby চালু হচ্ছে…</string>
+    <string name="nearby_failed">এই ফোনে Nearby পাওয়া যাচ্ছে না</string>
+    <string name="phones_connected">যুক্ত ছাত্রছাত্রীদের ফোন: %1$s</string>
+    <string name="location_off">লোকেশন চালু করুন: Nearby ও হটস্পটের জন্য এটি দরকার।</string>
+    <string name="hotspot_scan">ছাত্রছাত্রীরা এটি স্ক্যান করে Wi-Fi দিয়ে যুক্ত হতে পারবে</string>
+    <string name="hotspot_name">Wi-Fi: %1$s</string>
+    <string name="hotspot_starting">শ্রেণিকক্ষের Wi-Fi চালু হচ্ছে…</string>
+    <string name="hotspot_failed">শ্রেণিকক্ষের Wi-Fi চালু হয়নি: %1$s</string>
 </resources>

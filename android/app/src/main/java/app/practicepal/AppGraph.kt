@@ -12,7 +12,12 @@ import app.practicepal.data.RoomLearnerStore
 import app.practicepal.engine.BktParams
 import app.practicepal.engine.Clock
 import app.practicepal.engine.PracticeEngine
+import android.os.Build
 import app.practicepal.hub.Courier
+import app.practicepal.hub.StudentHub
+import app.practicepal.hub.StudentHubLogic
+import app.practicepal.hub.TeacherHub
+import app.practicepal.hub.TeacherHubLogic
 import app.practicepal.quiz.ActiveQuizStore
 import app.practicepal.quiz.TeacherClassroom
 import app.practicepal.security.CardToken
@@ -60,6 +65,11 @@ class AppGraph(val context: Context) {
         clock = Clock { clock.wallMillis() },
         topicNames = content.topics.associate { it.id to it.name[lang] },
     )
+
+    val teacherHub: TeacherHub by lazy { TeacherHub(context, TeacherHubLogic(classroom, clock), clock, scope) }
+    val studentHub: StudentHub by lazy {
+        StudentHub(context, StudentHubLogic(activeQuiz) { deviceDb }, courier, clock, scope, "Student phone · ${Build.MODEL}")
+    }
 
     val teacherPin = TeacherPin(prefs)
     val sessions = SessionManager(context, keys, prefs, clock, scope)

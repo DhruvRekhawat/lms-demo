@@ -11,6 +11,7 @@ sealed interface Route {
     data object Quiz : Route
     data class QuizDone(val timedOut: Boolean) : Route
     data object CreateQuiz : Route
+    data object ScanHotspot : Route
 }
 
 /** A small back stack; screens are chosen by the top route. */

@@ -26,6 +26,15 @@ import app.practicepal.ui.screens.TeacherHomeScreen
 import app.practicepal.ui.screens.TeacherPinScreen
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.flowOf
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.ui.platform.LocalContext
+import app.practicepal.hub.HotspotInfo
+import app.practicepal.hub.HubPermissions
+import app.practicepal.hub.StudentHub
+import app.practicepal.hub.StudentLink
+import app.practicepal.ui.screens.ClassroomSection
+import app.practicepal.ui.screens.StudentHubStatus
 import kotlinx.coroutines.delay
 import androidx.compose.runtime.State
 import androidx.compose.runtime.produceState
@@ -80,6 +89,33 @@ fun PracticePalUi(graph: AppGraph) {
 
     BackHandler(enabled = nav.canGoBack) { nav.back() }
 
+    // Classroom hub: ask for the Nearby permissions once, then run the teacher or student side.
+    val context = LocalContext.current
+    var hubReady by remember { mutableStateOf(HubPermissions.missing(context).isEmpty()) }
+    val permissions = rememberLauncherForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { hubReady = true }
+    LaunchedEffect(Unit) { if (!hubReady) permissions.launch(HubPermissions.required().toTypedArray()) }
+    val isTeacher = session is Session.Teacher
+    LaunchedEffect(isTeacher, hubReady) {
+        if (!hubReady) return@LaunchedEffect
+        if (isTeacher) {
+            graph.studentHub.stop()
+            graph.teacherHub.start("${graph.classroom.teacherName} · ${graph.classroom.classId}")
+        } else {
+            graph.teacherHub.stop()
+            graph.studentHub.start()
+        }
+    }
+    val studentHub by graph.studentHub.state.collectAsState()
+    val searchFor by ticker { if (studentHub.link == StudentLink.SEARCHING) graph.clock.elapsedRealtime() - studentHub.searchingSince else 0L }
+    val hubStatus: @Composable () -> Unit = {
+        StudentHubStatus(
+            link = studentHub.link,
+            teacher = studentHub.teacherName,
+            offerWifi = searchFor >= StudentHub.OFFER_WIFI_AFTER_MS,
+            onJoinWifi = { nav.push(Route.ScanHotspot) },
+        )
+    }
+
     Localized(lang) {
         when (nav.current) {
             Route.SharedDevice -> SharedDeviceScreen(
@@ -87,7 +123,32 @@ fun PracticePalUi(graph: AppGraph) {
                 onLang = setLang,
                 onScan = { nav.push(Route.ScanCard) },
                 onTeacher = { nav.push(Route.TeacherPin) },
+                hubStatus = hubStatus,
             )
+
+            Route.ScanHotspot -> {
+                var error by remember { mutableStateOf<String?>(null) }
+                val notHub = stringResource(R.string.not_a_hotspot_code)
+                ScanScreen(
+                    title = stringResource(R.string.hub_join_wifi),
+                    instruction = stringResource(R.string.scan_hotspot_instruction),
+                    error = error,
+                    cancelLabel = stringResource(R.string.cancel),
+                    lang = lang,
+                    onLang = setLang,
+                    onCancel = { nav.back() },
+                ) {
+                    QrScanner(onCode = { text ->
+                        val info = HotspotInfo.parse(text)
+                        if (info == null) {
+                            error = notHub
+                        } else {
+                            graph.studentHub.joinHotspot(info)
+                            nav.back()
+                        }
+                    })
+                }
+            }
 
             Route.ScanCard -> {
                 var error by remember { mutableStateOf<String?>(null) }
@@ -208,6 +269,7 @@ fun PracticePalUi(graph: AppGraph) {
                 val waiting by remember { graph.deviceDb.dao().pendingCountFlow() }.collectAsState(initial = 1)
                 val done = attempt ?: return@Localized
                 QuizDoneScreen(
+                    hubStatus = hubStatus,
                     lang = lang,
                     onLang = setLang,
                     title = done.title,
@@ -225,7 +287,18 @@ fun PracticePalUi(graph: AppGraph) {
                     active?.let { graph.classroom.results(it.definition.id) } ?: flowOf(emptyList())
                 }.collectAsState(initial = emptyList())
                 val remaining by ticker { active?.remainingMs(graph.clock) ?: 0L }
+                val hub by graph.teacherHub.state.collectAsState()
+                val locationOff by ticker { if (HubPermissions.locationOn(context)) 0L else 1L }
                 TeacherHomeScreen(lang = lang, onLang = setLang, onExit = { graph.sessions.signOut() }) {
+                    ClassroomSection(
+                        lang = lang,
+                        nearby = hub.nearby,
+                        phones = hub.nearbyPhones.values.toList() + hub.wifiPhones.map { "Wi-Fi $it" },
+                        hotspot = hub.hotspot,
+                        hotspotStarting = hub.hotspotStarting,
+                        hotspotError = hub.hotspotError,
+                        locationOff = locationOff == 1L,
+                    )
                     QuizSection(
                         lang = lang,
                         quizTitle = active?.definition?.title,
@@ -251,6 +324,7 @@ fun PracticePalUi(graph: AppGraph) {
                             val started = graph.classroom.startQuiz(selected.toList(), title)
                             // Students on this same phone get the quiz too.
                             graph.activeQuiz.receive(started.definition, 0)
+                            graph.teacherHub.broadcast()
                             nav.reset(Route.TeacherHome)
                         }
                     },

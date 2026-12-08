@@ -65,4 +65,24 @@
     <string name="quiz_title_default">Class quiz %1$s</string>
     <string name="no_quiz_running">No quiz running.</string>
     <string name="submitted_count">Submitted: %1$s</string>
+
+    <!-- Classroom hub -->
+    <string name="classroom">Classroom</string>
+    <string name="hub_off">Classroom link off</string>
+    <string name="hub_searching">Looking for the teacher\'s phone…</string>
+    <string name="hub_connected_nearby">Connected to %1$s (Nearby)</string>
+    <string name="hub_connected_wifi">Connected to %1$s (Wi-Fi)</string>
+    <string name="hub_joining_wifi">Joining the teacher\'s Wi-Fi…</string>
+    <string name="hub_join_wifi">Join by Wi-Fi instead</string>
+    <string name="scan_hotspot_instruction">Scan the QR code on the teacher\'s phone.</string>
+    <string name="not_a_hotspot_code">That is not a classroom Wi-Fi code.</string>
+    <string name="nearby_on">Nearby is on: student phones can join</string>
+    <string name="nearby_starting">Starting Nearby…</string>
+    <string name="nearby_failed">Nearby is not available on this phone</string>
+    <string name="phones_connected">Student phones connected: %1$s</string>
+    <string name="location_off">Turn on Location: Nearby and the hotspot need it.</string>
+    <string name="hotspot_scan">Students can scan this to join over Wi-Fi</string>
+    <string name="hotspot_name">Wi-Fi: %1$s</string>
+    <string name="hotspot_starting">Starting the classroom Wi-Fi…</string>
+    <string name="hotspot_failed">Classroom Wi-Fi did not start: %1$s</string>
 </resources>
