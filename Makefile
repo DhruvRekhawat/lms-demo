@@ -10,14 +10,15 @@ SYNC_TOKEN ?= $(shell sed -n 's/^syncToken=//p' android/demo-secrets.properties 
 APK := android/app/build/outputs/apk/release/app-release.apk
 APK_LIMIT_BYTES := 31457280
 
-.PHONY: help server web test check-names test-content test-engine test-app test-server test-web sync-test apk apk-debug
+.PHONY: help server web test check-names test-content test-engine test-app test-server test-web sync-test demo-keystore apk apk-debug
 
 help:
 	@echo "make server   start Postgres (docker compose) and the API on :$(PORT)"
 	@echo "make web      start the dashboard dev server on :5173 (proxies /api to the API)"
 	@echo "make test     name guard, content checks, engine and app unit tests, server tests, web typecheck"
 	@echo "make sync-test  send the phone's real sync code through a 50 kbit/s proxy to a running server"
-	@echo "make apk      build the release APK and check it is under 30 MB"
+	@echo "make demo-keystore  create the git-ignored demo signing key (once)"
+	@echo "make apk      build the release APK signed with the demo key and check it is under 30 MB"
 
 server: server/node_modules
 	cd server && docker compose up -d --wait db
@@ -61,7 +62,11 @@ sync-test:
 test-web: web/node_modules
 	cd web && npm run typecheck
 
+demo-keystore:
+	scripts/make-demo-keystore.sh
+
 apk:
+	@[ -f android/keystore.properties ] || echo "Note: no demo key yet (make demo-keystore); signing with the debug key."
 	cd android && ./gradlew :app:assembleRelease --console=plain
 	@size=$$(stat -c %s $(APK) 2>/dev/null || stat -f %z $(APK)); \
 	  echo "$(APK): $$((size / 1024)) KB"; \

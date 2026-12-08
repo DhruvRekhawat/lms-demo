@@ -1,0 +1,25 @@
+# HTTPS for the dashboard and the sync API on one subdomain. Caddy gets and renews the
+# certificate itself; DOMAIN must already point at this machine (DNS A record).
+{$DOMAIN} {
+	encode zstd gzip
+
+	# The teacher phone and the dashboard call /api/...; the API itself has no prefix.
+	handle_path /api/* {
+		request_body {
+			max_size 64KB
+		}
+		reverse_proxy api:8080
+	}
+
+	handle {
+		root * /srv/web
+		try_files {path} /index.html
+		file_server
+	}
+
+	header {
+		Strict-Transport-Security "max-age=31536000"
+		X-Content-Type-Options nosniff
+		Referrer-Policy no-referrer
+	}
+}
