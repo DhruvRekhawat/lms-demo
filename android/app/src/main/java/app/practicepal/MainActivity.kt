@@ -1,28 +1,28 @@
 package app.practicepal
 
 import android.os.Bundle
-import android.util.Log
+import android.view.MotionEvent
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
-import app.practicepal.content.ContentLoader
-import app.practicepal.content.Lang
-import app.practicepal.ui.HomeScreen
+import app.practicepal.session.Session
 import app.practicepal.ui.PracticePalTheme
+import app.practicepal.ui.PracticePalUi
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val content = runCatching { ContentLoader.load(this) }
-            .onFailure { Log.e("PracticePal", "content failed to load", it) }
-            .getOrNull()
-        // Phase 5 adds the in-app language switch; until then follow the device language.
-        val lang = if (resources.configuration.locales[0].language == "bn") Lang.BN else Lang.EN
+        // After a force-close, put the signed-in student back where they were.
+        if (graph.sessions.session.value is Session.SignedOut) graph.sessions.restore()
         setContent {
-            PracticePalTheme {
-                HomeScreen(content, lang)
-            }
+            PracticePalTheme { PracticePalUi(graph) }
         }
+    }
+
+    /** Every touch counts as activity for the 2-minute idle sign-out. */
+    override fun dispatchTouchEvent(ev: MotionEvent): Boolean {
+        if (ev.actionMasked == MotionEvent.ACTION_DOWN) graph.sessions.touch()
+        return super.dispatchTouchEvent(ev)
     }
 }

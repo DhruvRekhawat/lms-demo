@@ -1,0 +1,3 @@
+# For cards.py (printing the QR sign-in cards)
+reportlab>=4.2,<5
+qrcode>=7.4,<9

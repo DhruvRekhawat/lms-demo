@@ -2,8 +2,37 @@
 <!-- Draft Bengali: every string here must be checked by a native Bengali reader before recording. -->
 <resources>
     <string name="sample_content_banner">নমুনা বিষয়বস্তু</string>
-    <string name="scaffold_tagline">নবম শ্রেণির গণিতের অফলাইন অনুশীলন</string>
-    <string name="content_loaded">%2$dটি বিষয়ে %1$dটি প্রশ্ন লোড হয়েছে</string>
-    <string name="content_load_failed">বিষয়বস্তু লোড করা যায়নি</string>
-    <string name="debug_bn_unchecked">বিন্দু = বাংলা লেখা এখনও কোনো বাংলাভাষী পাঠক যাচাই করেননি</string>
+    <string name="continue_label">এগিয়ে যাও</string>
+    <string name="cancel">বাতিল</string>
+
+    <string name="shared_device">যৌথ ব্যবহারের ফোন</string>
+    <string name="welcome_title">নবম শ্রেণির গণিত অনুশীলন</string>
+    <string name="welcome_body">নিজের কুইজ ও অনুশীলন দেখতে তোমার QR কার্ড স্ক্যান করো।</string>
+    <string name="scan_my_card">আমার কার্ড স্ক্যান করো</string>
+    <string name="scan_card_instruction">কার্ডটি বর্গক্ষেত্রের ভিতরে ধরো।</string>
+    <string name="card_not_recognised">এই কার্ডটি চেনা যাচ্ছে না। শিক্ষকের কাছে নতুন কার্ড চাও।</string>
+    <string name="camera_permission">কার্ড স্ক্যান করতে ক্যামেরার অনুমতি দাও</string>
+    <string name="teacher_mode">শিক্ষক মোড</string>
+
+    <string name="pin_set_first">শিক্ষকের পিন ঠিক করুন (৪ থেকে ৬ অঙ্ক)</string>
+    <string name="pin_enter">শিক্ষকের পিন লিখুন</string>
+    <string name="pin_label">পিন</string>
+    <string name="pin_confirm">পিনটি আবার লিখুন</string>
+    <string name="pin_mismatch">দুটি পিন মিলছে না।</string>
+    <string name="pin_wrong">ভুল পিন</string>
+    <string name="exit_teacher_mode">শিক্ষক মোড থেকে বেরোন</string>
+
+    <string name="hello_name">নমস্কার, %1$s</string>
+    <string name="class_label">শ্রেণি %1$s</string>
+    <string name="my_quizzes">আমার কুইজ</string>
+    <string name="no_quizzes_yet">এখনও কোনো কুইজ নেই।</string>
+    <string name="in_progress">চলছে</string>
+    <string name="done_sign_out">শেষ</string>
+    <string name="idle_note">২ মিনিট ফোন না ছুঁলে তুমি নিজে থেকেই সাইন আউট হয়ে যাবে।</string>
+    <string name="class_quiz">শ্রেণির কুইজ</string>
+    <string name="quiz_card_detail">%1$sটি প্রশ্ন · %2$s মিনিট বাকি</string>
+    <string name="start_quiz">কুইজ শুরু করো</string>
+    <string name="resume_quiz">কুইজ চালিয়ে যাও</string>
+    <string name="todays_practice">আজকের অনুশীলন</string>
+    <string name="my_progress">আমার অগ্রগতি</string>
 </resources>

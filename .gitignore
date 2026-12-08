@@ -23,3 +23,6 @@ __pycache__/
 *.iml
 .vscode/
 .DS_Store
+
+# Generated demo secrets (card signing key, sync token)
+demo-secrets.properties
