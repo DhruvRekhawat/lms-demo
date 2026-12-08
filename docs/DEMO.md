@@ -113,8 +113,7 @@ correct retry after a hint would be recorded as weaker evidence (p(G) = 0.5). Th
 
 ## 5. Rendered demo video
 
-`scripts/demo-video/make-video.sh` renders a narrated walkthrough of the script above (about 2:30, with an
-elapsed-time timer). The phone screens come from `DemoFramesTest`, which drives the real app code: the
+`scripts/demo-video/make-video.sh` renders a narrated walkthrough of the script above (about 2:50). The phone screens come from `DemoFramesTest`, which drives the real app code: the
 quiz goes through the hub protocol (in process, no radio), cards are signed and verified, Rahul's quiz
 controller is thrown away and rebuilt from the database, practice runs the learner model, and the
 teacher phone syncs to the running server through a 50 kbit/s proxy. The dashboard frames are
@@ -127,6 +126,10 @@ PIPER=/path/to/piper VOICE=/path/to/en_US-lessac-medium.onnx \
 ```
 
 It empties the events tables of `DATABASE_URL` first, so use a development database.
+
+The shipped cut uses an Indian male voice instead of Piper: Kokoro's `hm_omega` voice reading English
+with British-English phonemes, recorded with `scripts/demo-video/kokoro_narration.py` and passed to
+`compose.py --audio-dir`. Both are open-source and run on a CPU.
 
 ## 6. What has and hasn't been checked
 

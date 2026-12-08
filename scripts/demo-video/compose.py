@@ -53,7 +53,7 @@ SCENES = [
     ),
     dict(
         head="2 · Students sign in by scanning their printed QR cards",
-        say="Students sign in by scanning a printed QR card that carries a signed token. "
+        say="Students sign in by scanning a printed QR card. The card holds a signed token. "
             "Each student's work is kept in their own encrypted database, so on a shared phone nobody sees anyone else's answers.",
         shots=[(1, ("three", "s03-teacher", "s03-a", "s03-b", {"a", "b"}))],
     ),
@@ -69,7 +69,7 @@ SCENES = [
     ),
     dict(
         head="3 · Rahul's app is force-closed mid-quiz, then reopened",
-        say="Now Rahul's app is force-closed. Nothing in memory survives. "
+        say="Now Rahul's app is forcibly closed, so nothing in memory survives. "
             "He opens it again, and the quiz continues on question three. "
             "The timer kept running from the teacher's start time, so changing the phone's clock cannot buy extra minutes.",
         shots=[(1, ("three", "s05-teacher", "s05-a", "s05-b", {"b"})), (1, ("three", "s05-teacher", "s05-a", "killed", {"b"})),
@@ -310,7 +310,7 @@ def main():
                     "-f", "concat", "-safe", "0", "-i", str(work / "video.txt"),
                     "-f", "concat", "-safe", "0", "-i", str(work / "audio.txt"),
                     "-vf", "fps=25,format=yuv420p", "-c:v", "libx264", "-preset", "medium", "-crf", "22",
-                    "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", args.out], check=True)
+                    "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "44100", "-c:a", "aac", "-b:a", "128k", "-shortest", "-movflags", "+faststart", args.out], check=True)
     (work / "timeline.json").write_text(json.dumps({"total_seconds": round(t, 2), "scenes": timeline}, indent=2))
     print(json.dumps({"total_seconds": round(t, 2)}))
 
