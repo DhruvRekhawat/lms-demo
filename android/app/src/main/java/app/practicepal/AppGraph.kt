@@ -8,6 +8,13 @@ import app.practicepal.content.Lang
 import app.practicepal.core.AndroidDeviceClock
 import app.practicepal.core.DeviceClock
 import app.practicepal.data.PracticeDb
+import app.practicepal.data.RoomLearnerStore
+import app.practicepal.engine.BktParams
+import app.practicepal.engine.Clock
+import app.practicepal.engine.PracticeEngine
+import app.practicepal.hub.Courier
+import app.practicepal.quiz.ActiveQuizStore
+import app.practicepal.quiz.TeacherClassroom
 import app.practicepal.security.CardToken
 import app.practicepal.security.DeviceKeys
 import app.practicepal.security.TeacherPin
@@ -37,6 +44,22 @@ class AppGraph(val context: Context) {
 
     /** Teacher database: quizzes, received results and the sync outbox. Opened only in teacher mode. */
     val teacherDb: PracticeDb by lazy { PracticeDb.open(context, "teacher", keys.databasePassphrase("teacher")) }
+
+    val activeQuiz = ActiveQuizStore({ deviceDb }, clock)
+    val classroom: TeacherClassroom by lazy { TeacherClassroom({ teacherDb }, clock, content) }
+    val courier = Courier({ deviceDb }, clock) {
+        // Deliver locally only if teacher mode has been used on this phone.
+        if (context.getDatabasePath("teacher.db").exists()) classroom else null
+    }
+
+    /** The learner model for the signed-in student, stored in their own database. */
+    fun engineFor(db: PracticeDb, studentId: String, lang: Lang = language.lang.value) = PracticeEngine(
+        items = content.items.map { it.toEngineItem() },
+        store = RoomLearnerStore(db, studentId),
+        params = BktParams(),
+        clock = Clock { clock.wallMillis() },
+        topicNames = content.topics.associate { it.id to it.name[lang] },
+    )
 
     val teacherPin = TeacherPin(prefs)
     val sessions = SessionManager(context, keys, prefs, clock, scope)

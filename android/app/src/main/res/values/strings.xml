@@ -38,4 +38,31 @@
     <string name="resume_quiz">Continue quiz</string>
     <string name="todays_practice">Today\'s practice</string>
     <string name="my_progress">My progress</string>
+
+    <!-- Quiz -->
+    <string name="question_x_of_y">Question %1$s of %2$s</string>
+    <string name="answers_saved">Every answer is saved as you go.</string>
+    <string name="previous">Previous</string>
+    <string name="next">Next</string>
+    <string name="submit">Submit</string>
+    <string name="submit_quiz_q">Submit the quiz?</string>
+    <string name="answered_x_of_y">You have answered %1$s of %2$s questions. You cannot change answers after submitting.</string>
+    <string name="keep_working">Keep working</string>
+    <string name="your_answer">Your answer</string>
+    <string name="time_up">Time is up</string>
+    <string name="quiz_submitted">Quiz submitted</string>
+    <string name="result_delivered">Your result has reached your teacher.</string>
+    <string name="result_waiting">Your result will reach your teacher when this phone connects.</string>
+    <string name="back_home">Back to my page</string>
+
+    <!-- Teacher: quizzes -->
+    <string name="create_quiz">Create a quiz</string>
+    <string name="quiz_rules">%1$s questions, %2$s minutes</string>
+    <string name="selected_x_of_y">%1$s of %2$s chosen</string>
+    <string name="pick_for_me">Pick for me</string>
+    <string name="difficulty_label">Difficulty %1$s</string>
+    <string name="start_quiz_for_class">Start quiz for the class</string>
+    <string name="quiz_title_default">Class quiz %1$s</string>
+    <string name="no_quiz_running">No quiz running.</string>
+    <string name="submitted_count">Submitted: %1$s</string>
 </resources>

@@ -25,7 +25,21 @@ import app.practicepal.ui.screens.StudentHomeScreen
 import app.practicepal.ui.screens.TeacherHomeScreen
 import app.practicepal.ui.screens.TeacherPinScreen
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.delay
+import androidx.compose.runtime.State
+import androidx.compose.runtime.produceState
+import androidx.compose.runtime.mutableStateListOf
+import androidx.compose.runtime.mutableStateMapOf
+import app.practicepal.quiz.StudentQuiz
+import app.practicepal.ui.screens.CreateQuizScreen
+import app.practicepal.ui.screens.QUIZ_SIZE
+import app.practicepal.ui.screens.QuizCardState
+import app.practicepal.ui.screens.QuizDoneScreen
+import app.practicepal.ui.screens.QuizScreen
+import app.practicepal.ui.screens.QuizSection
+import app.practicepal.ui.screens.ResultRow
+import app.practicepal.ui.screens.pickBalanced
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -46,7 +60,9 @@ fun PracticePalUi(graph: AppGraph) {
             is Session.Student -> {
                 val saved = withContext(Dispatchers.IO) { s.db.dao().kv(Kv.LANGUAGE) }
                 graph.language.useStudentChoice(saved?.let(Lang::valueOf))
-                nav.reset(Route.StudentHome)
+                val active = graph.activeQuiz.current()
+                val open = active != null && withContext(Dispatchers.IO) { s.db.dao().attempt(active.definition.id) }?.isSealed == false
+                if (open) nav.reset(Route.StudentHome, Route.Quiz) else nav.reset(Route.StudentHome)
             }
             Session.Teacher -> nav.reset(Route.TeacherHome)
         }
@@ -116,26 +132,143 @@ fun PracticePalUi(graph: AppGraph) {
             Route.StudentHome -> {
                 val s = session as? Session.Student ?: return@Localized
                 val attempts by remember(s) {
-                    s.db.dao().attemptsFlow().map { list -> list.map(AttemptEntity::summary) }
+                    s.db.dao().attemptsFlow()
                 }.collectAsState(initial = emptyList())
+                val active by graph.activeQuiz.active.collectAsState(initial = null)
+                val attempt = active?.let { a -> attempts.firstOrNull { it.quizId == a.definition.id } }
+                val remaining by ticker { active?.remainingMs(graph.clock) ?: 0L }
                 StudentHomeScreen(
                     lang = lang,
                     onLang = setLang,
                     name = s.card.displayName,
                     classId = s.card.classId,
-                    attempts = attempts,
+                    attempts = attempts.map { it.summary },
                     onDone = { graph.sessions.signOut() },
+                    quiz = active?.let { a ->
+                        QuizCardState(
+                            title = a.definition.title,
+                            minutesLeft = ((remaining + 59_999) / 60_000).toInt(),
+                            questionCount = a.definition.itemIds.size,
+                            resume = attempt != null,
+                            finished = attempt?.isSealed == true || remaining <= 0,
+                        )
+                    },
+                    onQuiz = { nav.push(Route.Quiz) },
                 )
             }
 
-            Route.TeacherHome -> TeacherHomeScreen(
-                lang = lang,
-                onLang = setLang,
-                onExit = { graph.sessions.signOut() },
-            )
+            Route.Quiz -> {
+                val s = session as? Session.Student ?: return@Localized
+                val active by graph.activeQuiz.active.collectAsState(initial = null)
+                val a = active ?: return@Localized
+                val quiz = remember(s, a.definition.id) {
+                    StudentQuiz(a, s.db, s.card, graph.content, graph.clock, graph.deviceDb, graph.engineFor(s.db, s.card.studentId))
+                }
+                val attempt by produceState<AttemptEntity?>(null, quiz) { value = quiz.open(); s.db.dao().attemptFlow(quiz.quizId).collect { value = it } }
+                val saved by remember(quiz) { s.db.dao().answersFlow(quiz.quizId) }.collectAsState(initial = emptyList())
+                val edits = remember(quiz) { mutableStateMapOf<Int, String>() }
+                val remaining by ticker { quiz.remainingMs() }
+                val current = attempt ?: return@Localized
+
+                val finish: (Boolean) -> Unit = { timedOut ->
+                    scope.launch {
+                        quiz.submit()
+                        graph.scope.launch { graph.courier.flush() }
+                        nav.reset(Route.StudentHome, Route.QuizDone(timedOut))
+                    }
+                }
+                LaunchedEffect(current.isSealed, remaining <= 0) {
+                    if (current.isSealed) nav.reset(Route.StudentHome, Route.QuizDone(false))
+                    else if (remaining <= 0) finish(true)
+                }
+                QuizScreen(
+                    lang = lang,
+                    onLang = setLang,
+                    title = a.definition.title,
+                    items = quiz.items,
+                    index = current.currentIndex,
+                    responses = saved.associate { it.position to it.response } + edits,
+                    remainingMs = remaining,
+                    onAnswer = { pos, response ->
+                        edits[pos] = response
+                        scope.launch { quiz.answer(pos, response) }
+                    },
+                    onGoTo = { i -> scope.launch { quiz.goTo(i) } },
+                    onSubmit = { finish(false) },
+                )
+            }
+
+            is Route.QuizDone -> {
+                val s = session as? Session.Student ?: return@Localized
+                val route = nav.current as Route.QuizDone
+                val active by graph.activeQuiz.active.collectAsState(initial = null)
+                val attempt by remember(s, active) {
+                    active?.let { s.db.dao().attemptFlow(it.definition.id) } ?: flowOf(null)
+                }.collectAsState(initial = null)
+                val waiting by remember { graph.deviceDb.dao().pendingCountFlow() }.collectAsState(initial = 1)
+                val done = attempt ?: return@Localized
+                QuizDoneScreen(
+                    lang = lang,
+                    onLang = setLang,
+                    title = done.title,
+                    score = done.score ?: 0,
+                    total = done.total,
+                    delivered = waiting == 0,
+                    timedOut = route.timedOut,
+                    onHome = { nav.reset(Route.StudentHome) },
+                )
+            }
+
+            Route.TeacherHome -> {
+                val active by graph.classroom.activeQuiz.collectAsState(initial = null)
+                val results by remember(active?.definition?.id) {
+                    active?.let { graph.classroom.results(it.definition.id) } ?: flowOf(emptyList())
+                }.collectAsState(initial = emptyList())
+                val remaining by ticker { active?.remainingMs(graph.clock) ?: 0L }
+                TeacherHomeScreen(lang = lang, onLang = setLang, onExit = { graph.sessions.signOut() }) {
+                    QuizSection(
+                        lang = lang,
+                        quizTitle = active?.definition?.title,
+                        remainingMs = remaining,
+                        results = results.map { ResultRow(it.studentName, it.score, it.total) },
+                        onCreate = { nav.push(Route.CreateQuiz) },
+                    )
+                }
+            }
+
+            Route.CreateQuiz -> {
+                val selected = remember { mutableStateListOf<String>() }
+                val title = stringResource(R.string.quiz_title_default, lang.n(1 + (graph.clock.wallMillis() / 60_000 % 1000).toInt()))
+                CreateQuizScreen(
+                    lang = lang,
+                    onLang = setLang,
+                    content = graph.content,
+                    selected = selected,
+                    onToggle = { id -> if (id in selected) selected.remove(id) else if (selected.size < QUIZ_SIZE) selected.add(id) },
+                    onPickForMe = { selected.clear(); selected.addAll(pickBalanced(graph.content)) },
+                    onStart = {
+                        scope.launch {
+                            val started = graph.classroom.startQuiz(selected.toList(), title)
+                            // Students on this same phone get the quiz too.
+                            graph.activeQuiz.receive(started.definition, 0)
+                            nav.reset(Route.TeacherHome)
+                        }
+                    },
+                    onCancel = { nav.back() },
+                )
+            }
         }
     }
 }
 
-private fun AttemptEntity.summary() = AttemptSummary(title, score, total, isSealed)
+private val AttemptEntity.summary get() = AttemptSummary(title, score, total, isSealed)
+
+/** Re-reads [read] every second (and at once), for countdowns. */
+@Composable
+fun ticker(read: () -> Long): State<Long> = produceState(read(), read) {
+    while (true) {
+        value = read()
+        delay(1_000)
+    }
+}
 
