@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name" translatable="false">Practice Pal</string>
+    <string name="sample_content_banner">Sample content</string>
+    <string name="scaffold_tagline">Offline practice for Class IX Mathematics</string>
+    <string name="content_loaded">%1$d items in %2$d topics loaded</string>
+    <string name="content_load_failed">Could not load content</string>
+    <string name="debug_bn_unchecked">Dot = Bengali text not yet checked by a native reader</string>
+</resources>

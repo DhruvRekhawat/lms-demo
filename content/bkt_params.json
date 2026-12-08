@@ -1,0 +1,11 @@
+{
+  "description": "Bayesian Knowledge Tracing parameters shared by the app engine and the server. Keep in step with BktParams.kt; a unit test checks they match.",
+  "pInit": 0.3,
+  "pTransit": 0.15,
+  "pSlip": 0.1,
+  "pGuessMcq": 0.25,
+  "pGuessNumeric": 0.0,
+  "pGuessAfterHint": 0.5,
+  "masteryThreshold": 0.95,
+  "revisionIntervalsDays": [2, 5, 12, 30]
+}

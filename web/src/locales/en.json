@@ -1,0 +1,14 @@
+{
+  "sampleContent": "Sample content",
+  "title": "Practice Pal",
+  "subtitle": "Class dashboard",
+  "language": "Language",
+  "api": {
+    "label": "Server",
+    "checking": "Checking…",
+    "ok": "Connected",
+    "degraded": "Connected, database unavailable",
+    "unreachable": "Not reachable"
+  },
+  "comingSoon": "Class mastery by topic, quiz submissions and the last sync time appear here once the teacher phone syncs."
+}

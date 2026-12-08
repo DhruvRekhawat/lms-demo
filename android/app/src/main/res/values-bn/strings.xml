@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Draft Bengali: every string here must be checked by a native Bengali reader before recording. -->
+<resources>
+    <string name="sample_content_banner">নমুনা বিষয়বস্তু</string>
+    <string name="scaffold_tagline">নবম শ্রেণির গণিতের অফলাইন অনুশীলন</string>
+    <string name="content_loaded">%2$dটি বিষয়ে %1$dটি প্রশ্ন লোড হয়েছে</string>
+    <string name="content_load_failed">বিষয়বস্তু লোড করা যায়নি</string>
+    <string name="debug_bn_unchecked">বিন্দু = বাংলা লেখা এখনও কোনো বাংলাভাষী পাঠক যাচাই করেননি</string>
+</resources>

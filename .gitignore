@@ -1,0 +1,25 @@
+# Build output
+**/build/
+**/dist/
+**/.gradle/
+.kotlin/
+**/node_modules/
+
+# Machine-specific and secret files
+android/local.properties
+*.keystore
+*.jks
+keystore.properties
+.env
+.env.*
+!.env.example
+
+# Generated card PDFs (contain signed sign-in tokens)
+content/cards/*.pdf
+__pycache__/
+
+# Editors and OS
+.idea/
+*.iml
+.vscode/
+.DS_Store
