@@ -18,7 +18,7 @@
       "id": "polynomials",
       "name": {
         "en": "Polynomials",
-        "bn": "বহুপদী সংখ্যামালা"
+        "bn": "বহুপদী রাশিমালা"
       }
     },
     {
@@ -47,11 +47,11 @@
     },
     "PO1": {
       "en": "Identify the degree of a polynomial",
-      "bn": "বহুপদী সংখ্যামালার মাত্রা নির্ণয় করা"
+      "bn": "বহুপদী রাশিমালার মাত্রা নির্ণয় করা"
     },
     "PO2": {
       "en": "Evaluate a polynomial and find its zeros",
-      "bn": "বহুপদী সংখ্যামালার মান ও শূন্য নির্ণয় করা"
+      "bn": "বহুপদী রাশিমালার মান ও শূন্য নির্ণয় করা"
     },
     "PO3": {
       "en": "Apply the remainder and factor theorems",
@@ -226,7 +226,7 @@
       "type": "mcq",
       "stem": {
         "en": "What is the degree of the polynomial 4x³ − 2x + 1?",
-        "bn": "৪x³ − ২x + ১ বহুপদী সংখ্যামালাটির মাত্রা কত?"
+        "bn": "৪x³ − ২x + ১ বহুপদী রাশিমালাটির মাত্রা কত?"
       },
       "options": {
         "en": [

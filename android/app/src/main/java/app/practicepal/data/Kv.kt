@@ -9,4 +9,6 @@ object Kv {
     const val PINNED_TOPIC = "pinned_topic"
     const val CURRENT_QUIZ = "current_quiz"
     const val SYNC_BATCH = "sync_batch"
+    const val PRACTICE_DAY = "practice_day"
+    const val PRACTICE_DONE = "practice_done"
 }

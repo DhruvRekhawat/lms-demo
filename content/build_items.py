@@ -10,7 +10,7 @@ from pathlib import Path
 
 TOPICS = [
     {"id": "linear_equations", "name": {"en": "Linear equations in one variable", "bn": "একচলবিশিষ্ট রৈখিক সমীকরণ"}},
-    {"id": "polynomials", "name": {"en": "Polynomials", "bn": "বহুপদী সংখ্যামালা"}},
+    {"id": "polynomials", "name": {"en": "Polynomials", "bn": "বহুপদী রাশিমালা"}},
     {"id": "coordinate_geometry", "name": {"en": "Coordinate geometry basics", "bn": "স্থানাঙ্ক জ্যামিতির প্রাথমিক ধারণা"}},
     {"id": "number_systems", "name": {"en": "Number systems", "bn": "সংখ্যা পদ্ধতি"}},
 ]
@@ -18,8 +18,8 @@ TOPICS = [
 OUTCOMES = {
     "LE1": {"en": "Solve a linear equation in one variable", "bn": "একচলবিশিষ্ট রৈখিক সমীকরণের সমাধান করা"},
     "LE2": {"en": "Solve an equation with brackets or fractions", "bn": "বন্ধনী বা ভগ্নাংশযুক্ত সমীকরণের সমাধান করা"},
-    "PO1": {"en": "Identify the degree of a polynomial", "bn": "বহুপদী সংখ্যামালার মাত্রা নির্ণয় করা"},
-    "PO2": {"en": "Evaluate a polynomial and find its zeros", "bn": "বহুপদী সংখ্যামালার মান ও শূন্য নির্ণয় করা"},
+    "PO1": {"en": "Identify the degree of a polynomial", "bn": "বহুপদী রাশিমালার মাত্রা নির্ণয় করা"},
+    "PO2": {"en": "Evaluate a polynomial and find its zeros", "bn": "বহুপদী রাশিমালার মান ও শূন্য নির্ণয় করা"},
     "PO3": {"en": "Apply the remainder and factor theorems", "bn": "ভাগশেষ উপপাদ্য ও উৎপাদক উপপাদ্য প্রয়োগ করা"},
     "CG1": {"en": "Locate points and quadrants on the Cartesian plane", "bn": "কার্তেসীয় তলে বিন্দু ও পাদ চিহ্নিত করা"},
     "CG2": {"en": "Use the coordinates of a point", "bn": "বিন্দুর স্থানাঙ্ক ব্যবহার করা"},
@@ -97,7 +97,7 @@ ITEMS = [
 
     # Polynomials
     mcq("po-01", "polynomials", "PO1", -2,
-        {"en": "What is the degree of the polynomial 4x³ − 2x + 1?", "bn": "৪x³ − ২x + ১ বহুপদী সংখ্যামালাটির মাত্রা কত?"},
+        {"en": "What is the degree of the polynomial 4x³ − 2x + 1?", "bn": "৪x³ − ২x + ১ বহুপদী রাশিমালাটির মাত্রা কত?"},
         {"en": ["1", "2", "3", "4"], "bn": ["১", "২", "৩", "৪"]},
         2,
         {"en": "The degree is the highest power of x. Here it is x³, so the degree is 3.",

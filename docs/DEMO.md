@@ -84,5 +84,7 @@ Before the demo:
 ### Why "the next item is easier" (step at 1:50)
 
 From a fresh start every topic has mastery 0.30, so the target difficulty is 2 × 0.30 − 1 = −0.4 and
-the first item has difficulty 0. A wrong multiple-choice answer drops that topic to about 0.20, giving a
-target of −0.6, so the next item has difficulty −1. The engine's `explain()` sentence says this in plain words.
+the first item is le-03 (linear equations, difficulty 0, the one with a hint ladder). It is a numeric
+item, so p(G) = 0: a wrong answer drops the topic to about 0.18, giving a target of −0.63, so the next
+item is le-02 with difficulty −1. Taking hints and then viewing the solution records nothing more; a
+correct retry after a hint would be recorded as weaker evidence (p(G) = 0.5). The engine's `explain()` sentence says this in plain words.

@@ -42,6 +42,9 @@ fun StudentHomeScreen(
     onQuiz: () -> Unit = {},
     onPractice: (() -> Unit)? = null,
     onProgress: (() -> Unit)? = null,
+    practiceDone: Int = 0,
+    practiceTotal: Int = 5,
+    pinnedTopic: String? = null,
 ) {
     Screen(stringResource(R.string.hello_name, name), lang, onLang, subtitle = stringResource(R.string.class_label, classId)) {
         Column(
@@ -60,7 +63,20 @@ fun StudentHomeScreen(
                     BigButton(stringResource(if (quiz.resume) R.string.resume_quiz else R.string.start_quiz), onQuiz)
                 }
             }
-            if (onPractice != null) BigButton(stringResource(R.string.todays_practice), onPractice, color = MaterialTheme.colorScheme.secondary)
+            if (onPractice != null) {
+                Panel(container = MaterialTheme.colorScheme.secondaryContainer) {
+                    SectionTitle(stringResource(R.string.todays_practice))
+                    Text(
+                        stringResource(R.string.practice_done_today, lang.n(practiceDone.coerceAtMost(practiceTotal)), lang.n(practiceTotal)),
+                        style = MaterialTheme.typography.bodyMedium,
+                    )
+                    if (pinnedTopic != null) {
+                        Text(stringResource(R.string.pinned_note, pinnedTopic), style = MaterialTheme.typography.bodySmall)
+                    }
+                    Spacer(Modifier.padding(top = 8.dp))
+                    BigButton(stringResource(R.string.practice_title), onPractice, color = MaterialTheme.colorScheme.secondary)
+                }
+            }
             if (onProgress != null) SecondaryButton(stringResource(R.string.my_progress), onProgress)
 
             Panel {

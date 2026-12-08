@@ -79,4 +79,52 @@
     <string name="hotspot_name">Wi-Fi: %1$s</string>
     <string name="hotspot_starting">শ্রেণিকক্ষের Wi-Fi চালু হচ্ছে…</string>
     <string name="hotspot_failed">শ্রেণিকক্ষের Wi-Fi চালু হয়নি: %1$s</string>
+
+    <string name="practice_title">আজকের অনুশীলন</string>
+    <string name="practice_done_today">আজ %2$sটির মধ্যে %1$sটি হয়েছে</string>
+    <string name="check_answer">যাচাই করো</string>
+    <string name="correct_feedback">ঠিক হয়েছে!</string>
+    <string name="wrong_feedback">ঠিক হয়নি।</string>
+    <string name="need_hint">একটা সংকেত লাগবে?</string>
+    <string name="another_hint">আরেকটা সংকেত</string>
+    <string name="hint_n_of_3">সংকেত %2$sটির মধ্যে %1$s</string>
+    <string name="hint_kind_1">আবার ভাবো</string>
+    <string name="hint_kind_2">মনে করো</string>
+    <string name="hint_kind_3">সমাধানের একটি ধাপ</string>
+    <string name="retry_with_hint">সংকেতটি দেখে আবার চেষ্টা করো।</string>
+    <string name="show_solution">পুরো সমাধান দেখাও</string>
+    <string name="worked_solution">সমাধান</string>
+    <string name="solution_intro">এভাবে সমাধান করা যায়।</string>
+    <string name="mastery_change">%1$s: %2$s%% → %3$s%%</string>
+    <string name="next_question">পরের প্রশ্ন</string>
+    <string name="finish_practice">শেষ করো</string>
+    <string name="practice_done_title">আজকের অনুশীলন শেষ</string>
+    <string name="practice_done_body">আজ তুমি %1$sটি প্রশ্ন শেষ করেছ। নতুন প্রশ্নের জন্য কাল আবার এসো।</string>
+    <string name="why_this">এই প্রশ্ন কেন?</string>
+    <string name="why_lowest">%1$s তোমার সবচেয়ে দুর্বল অধ্যায় (দক্ষতা %2$s%%)।</string>
+    <string name="why_pinned">তোমার ক্লাস এখন %1$s অনুশীলন করছে। সেখানে তোমার দক্ষতা %2$s%%।</string>
+    <string name="why_revision">%1$s তুমি আয়ত্ত করেছ, এখন সেটি ঝালিয়ে নেওয়ার সময়।</string>
+    <string name="why_early">সব অধ্যায় আয়ত্ত হয়েছে, তাই %1$s একটু আগেই ঝালিয়ে নেওয়া হচ্ছে।</string>
+    <string name="why_level">এই প্রশ্নটি %1$s: তোমার স্তরের সবচেয়ে কাছাকাছি।</string>
+    <string name="why_repeat">এই অধ্যায়ের সব প্রশ্ন তুমি দেখেছ, তাই এটি আগের একটি প্রশ্ন।</string>
+    <string name="level_label">স্তর: %1$s</string>
+    <string name="diff_m2">খুব সহজ</string>
+    <string name="diff_m1">সহজ</string>
+    <string name="diff_0">মাঝারি</string>
+    <string name="diff_p1">কঠিন</string>
+    <string name="diff_p2">খুব কঠিন</string>
+    <string name="pinned_note">তোমার শিক্ষক অনুশীলনের অধ্যায় ঠিক করেছেন: %1$s।</string>
+
+    <string name="progress_title">আমার অগ্রগতি</string>
+    <string name="progress_note">এই পাতা শুধু তোমার জন্য। এখানে কোনো র‍্যাঙ্কিং নেই।</string>
+    <string name="progress_mastered">আয়ত্ত হয়েছে</string>
+    <string name="progress_learning">শিখছ</string>
+    <string name="progress_not_started">এখনও শুরু হয়নি</string>
+    <string name="progress_revise_in">%1$s দিন পরে ঝালিয়ে নেবে</string>
+    <string name="progress_revise_now">এখন ঝালিয়ে নেওয়ার সময়</string>
+    <string name="progress_mastery">তুমি এটি জানো, এমন সম্ভাবনা %1$s%%</string>
+
+    <string name="practice_topic">ক্লাসের অনুশীলনের অধ্যায়</string>
+    <string name="all_topics">সব অধ্যায় (Practice Pal বেছে নেবে)</string>
+    <string name="pin_note">ছাত্রছাত্রীদের ফোন যুক্ত হলেই এটি পেয়ে যাবে।</string>
 </resources>

@@ -85,4 +85,55 @@
     <string name="hotspot_name">Wi-Fi: %1$s</string>
     <string name="hotspot_starting">Starting the classroom Wi-Fi…</string>
     <string name="hotspot_failed">Classroom Wi-Fi did not start: %1$s</string>
+
+    <!-- Practice -->
+    <string name="practice_title">Today\'s practice</string>
+    <string name="practice_done_today">%1$s of %2$s done today</string>
+    <string name="check_answer">Check</string>
+    <string name="correct_feedback">Correct!</string>
+    <string name="wrong_feedback">Not quite.</string>
+    <string name="need_hint">Need a hint?</string>
+    <string name="another_hint">Another hint</string>
+    <string name="hint_n_of_3">Hint %1$s of %2$s</string>
+    <string name="hint_kind_1">Think again</string>
+    <string name="hint_kind_2">Remember</string>
+    <string name="hint_kind_3">Worked step</string>
+    <string name="retry_with_hint">Try again with the hint.</string>
+    <string name="show_solution">Show the full solution</string>
+    <string name="worked_solution">Worked solution</string>
+    <string name="solution_intro">Here is how to solve it.</string>
+    <string name="mastery_change">%1$s: %2$s%% → %3$s%%</string>
+    <string name="next_question">Next question</string>
+    <string name="finish_practice">Finish</string>
+    <string name="practice_done_title">Today\'s practice is done</string>
+    <string name="practice_done_body">You finished %1$s questions today. Come back tomorrow for a new set.</string>
+    <string name="why_this">Why this question?</string>
+    <string name="why_lowest">%1$s is your weakest topic (%2$s%% mastery).</string>
+    <string name="why_pinned">Your class is practising %1$s. Your mastery there is %2$s%%.</string>
+    <string name="why_revision">%1$s is mastered and due for revision.</string>
+    <string name="why_early">Every topic is mastered, so this is an early review of %1$s.</string>
+    <string name="why_level">This question is %1$s: the closest match to your level.</string>
+    <string name="why_repeat">You have seen every question in this topic, so this one is a repeat.</string>
+    <string name="level_label">Level: %1$s</string>
+    <string name="diff_m2">very easy</string>
+    <string name="diff_m1">easy</string>
+    <string name="diff_0">medium</string>
+    <string name="diff_p1">hard</string>
+    <string name="diff_p2">very hard</string>
+    <string name="pinned_note">Your teacher has set practice to %1$s.</string>
+
+    <!-- Progress -->
+    <string name="progress_title">My progress</string>
+    <string name="progress_note">This page is only for you. There is no ranking.</string>
+    <string name="progress_mastered">Mastered</string>
+    <string name="progress_learning">In progress</string>
+    <string name="progress_not_started">Not started</string>
+    <string name="progress_revise_in">Revision in %1$s days</string>
+    <string name="progress_revise_now">Revision due now</string>
+    <string name="progress_mastery">%1$s%% sure you know this</string>
+
+    <!-- Teacher: practice topic -->
+    <string name="practice_topic">Practice topic for the class</string>
+    <string name="all_topics">All topics (Practice Pal chooses)</string>
+    <string name="pin_note">Student phones get this when they connect.</string>
 </resources>

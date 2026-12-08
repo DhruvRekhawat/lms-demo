@@ -51,6 +51,12 @@ import app.practicepal.ui.screens.ResultRow
 import app.practicepal.ui.screens.pickBalanced
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
+import app.practicepal.practice.PracticeSession
+import app.practicepal.practice.topicProgress
+import app.practicepal.ui.screens.PracticeScreen
+import app.practicepal.ui.screens.PracticeTopicSection
+import app.practicepal.ui.screens.ProgressScreen
+import kotlinx.coroutines.flow.map
 
 /** The whole app: picks the screen from the session and the back stack. */
 @Composable
@@ -198,6 +204,8 @@ fun PracticePalUi(graph: AppGraph) {
                 val active by graph.activeQuiz.active.collectAsState(initial = null)
                 val attempt = active?.let { a -> attempts.firstOrNull { it.quizId == a.definition.id } }
                 val remaining by ticker { active?.remainingMs(graph.clock) ?: 0L }
+                val pinned by remember { graph.deviceDb.dao().kvFlow(Kv.PINNED_TOPIC).map { it?.ifBlank { null } } }.collectAsState(initial = null)
+                val practiceDone by produceState(0, s) { value = practiceFor(graph, s).doneToday() }
                 StudentHomeScreen(
                     lang = lang,
                     onLang = setLang,
@@ -215,6 +223,43 @@ fun PracticePalUi(graph: AppGraph) {
                         )
                     },
                     onQuiz = { nav.push(Route.Quiz) },
+                    onPractice = { nav.push(Route.Practice) },
+                    onProgress = { nav.push(Route.Progress) },
+                    practiceDone = practiceDone,
+                    practiceTotal = PracticeSession.SET_SIZE,
+                    pinnedTopic = pinned?.let { id -> graph.content.topics.firstOrNull { it.id == id }?.name?.get(lang) },
+                )
+            }
+
+            Route.Practice -> {
+                val s = session as? Session.Student ?: return@Localized
+                val practice = remember(s) { practiceFor(graph, s) }
+                LaunchedEffect(practice) { practice.start() }
+                val state by practice.state.collectAsState()
+                val current = state ?: return@Localized
+                val afterAnswer: () -> Unit = { graph.scope.launch { graph.courier.flush() } }
+                PracticeScreen(
+                    lang = lang,
+                    onLang = setLang,
+                    content = graph.content,
+                    state = current,
+                    onResponse = practice::setResponse,
+                    onCheck = { scope.launch { practice.checkAnswer(); afterAnswer() } },
+                    onHint = { practice.nextHint() },
+                    onSolution = { scope.launch { practice.showSolution() } },
+                    onNext = { scope.launch { practice.next() } },
+                    onHome = { nav.reset(Route.StudentHome) },
+                )
+            }
+
+            Route.Progress -> {
+                val s = session as? Session.Student ?: return@Localized
+                val states by remember(s) { s.db.dao().topicStatesFlow() }.collectAsState(initial = emptyList())
+                ProgressScreen(
+                    lang = lang,
+                    onLang = setLang,
+                    topics = topicProgress(graph.content, states, lang, graph.clock.wallMillis()),
+                    onBack = { nav.back() },
                 )
             }
 
@@ -299,6 +344,15 @@ fun PracticePalUi(graph: AppGraph) {
                         hotspotError = hub.hotspotError,
                         locationOff = locationOff == 1L,
                     )
+                    val pinned by remember { graph.classroom.pinnedTopic }.collectAsState(initial = null)
+                    PracticeTopicSection(lang, graph.content.topics, pinned) { topic ->
+                        scope.launch {
+                            graph.classroom.pinTopic(topic)
+                            // Students on this same phone read the pin from the device database.
+                            withContext(Dispatchers.IO) { graph.deviceDb.dao().putKv(KvEntity(Kv.PINNED_TOPIC, topic ?: "")) }
+                            graph.teacherHub.broadcast()
+                        }
+                    }
                     QuizSection(
                         lang = lang,
                         quizTitle = active?.definition?.title,
@@ -334,6 +388,17 @@ fun PracticePalUi(graph: AppGraph) {
         }
     }
 }
+
+/** Today's practice for the signed-in student, using the class's pinned topic if any. */
+private fun practiceFor(graph: AppGraph, s: Session.Student) = PracticeSession(
+    db = s.db,
+    card = s.card,
+    content = graph.content,
+    clock = graph.clock,
+    outbox = graph.deviceDb,
+    engine = graph.engineFor(s.db, s.card.studentId),
+    pinnedTopic = { graph.deviceDb.dao().kv(Kv.PINNED_TOPIC)?.ifBlank { null } },
+)
 
 private val AttemptEntity.summary get() = AttemptSummary(title, score, total, isSealed)
 
